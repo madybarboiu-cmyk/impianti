@@ -132,7 +132,7 @@
   <div class="contenitore flusso-sopralluogo" style="max-width: 900px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 30px; padding: 40px 20px;">
     <div class="sopralluogo-info" style="flex: 1; min-width: 300px;">
       <h3>Pianifica un Sopralluogo</h3>
-      <p>Compila il modulo specificando la tipologia di cantiere. Il nostro ufficio tecnico prenderà in carico la richiesta entro poche ore per garantirti la massima assistenza.</p>
+      <p>Compila il modulo specificando la tipologia di cantiere. Il nostro ufficio tecnico prenderà in carico la richiesta entro poche ore per garantirti la massima assistenza [shopping].</p>
       <div class="badge-garanzia" style="margin-top: 20px; font-size: 14px; color: #666;">🔒 I tuoi dati sono protetti e trattati ai sensi del GDPR.</div>
     </div>
     
@@ -164,10 +164,48 @@
   </div>
 </section>
 
+
+<!-- COLLEGAMENTI ESTERNI E LOGHI -->
+<section class="social-links">
+  <div class="contenitore">
+    <div class="pulsanti-social">
+      <a href="https://facebook.com" target="_blank" class="social-btn facebook">🌐 Facebook Business</a>
+      <a href="https://instagram.com" target="_blank" class="social-btn instagram">📸 Instagram Portfolio</a>
+      <a href="https://google.com" target="_blank" class="social-btn google">⭐ Scheda Google Maps</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="contenitore">
+    <p>© 2026 Cristian Ristrutturazioni edili e Termoidraulica • Partita IVA: 00000000000 • Sede Legale: Bologna</p>
+    <p>Centrale Operativa Bologna H24: <a href="tel:3762581906" style="color: #ff416c; font-weight: bold; text-decoration: none;">376 2581906</a></p>
+  </div>
+</footer>
+
+<style>
+  body { margin: 0; font-family: 'Helvetica Neue', Arial, sans-serif; background-color: #0f2027; color: #ffffff; overflow-x: hidden; }
+  .contenitore { width: 90%; max-width: 1200px; margin: 0 auto; }
+  header { background: rgba(0, 0, 0, 0.5); border-bottom: 1px solid rgba(255,255,255,0.1); padding: 15px 0; position: sticky; top: 0; z-index: 1000; backdrop-filter: blur(10px); }
+  .intestazione { display: flex; justify-content: space-between; align-items: center; }
+  .logo h1 { font-size: 26px; margin: 0; letter-spacing: 2px; font-weight: 800; }
+  .logo h2 { font-size: 10px; margin: 5px 0 0 0; color: #00d2ff; letter-spacing: 0.5px; font-weight: 600; line-height: 1.3; max-width: 450px; }
+  .allerta-testo { font-size: 13px; font-weight: bold; color: #cbd5e0; margin-right: 10px; }
+  .bottone-chiamata { background: #ff416c; color: white; text-decoration: none; padding: 12px 20px; border-radius: 6px; font-weight: bold; box-shadow: 0 4px 12px rgba(255, 65, 108, 0.3); font-size: 16px; }
+  
+  /* NUOVO STILE BOTTONE NEL BOX DI EMERGENZA */
+  .bottone-chiamata-box { display: block; background: #ff416c; color: white; text-decoration: none; padding: 10px 5px; border-radius: 6px; font-weight: bold; font-size: 13px; box-shadow: 0 4px 10px rgba(255, 65, 108, 0.4); letter-spacing: 0.5px; animation: pulsazione 2s infinite; }
+  @keyframes pulsazione { 0% { transform: scale(1); } 50% { transform: scale(1.03); box-shadow: 0 4px 18px rgba(255, 65, 108, 0.6); } 100% { transform: scale(1); } }
+  
+  .eroe { background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); padding: 80px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .eroe-flusso { display: flex; justify-content: space-between; align-items: center; }
+  .eroe-testo { width: 60%; }
+
 <script>
 document.getElementById('sopralluogoForm').addEventListener('submit', function(e) {
   e.preventDefault();
 
+  // 1. Recupero dati corretti
   const nomeForm = document.getElementById('nome').value;
   const cellulareForm = document.getElementById('cellulare').value;
   const descrizioneForm = document.getElementById('descrizione').value;
@@ -178,8 +216,8 @@ document.getElementById('sopralluogoForm').addEventListener('submit', function(e
     descrizione: descrizioneForm 
   };
 
-  // 1. SALVATAGGIO INVISIBILE SU GOOGLE SHEETS
-  // INCOLLA IL TUO LINK DI GOOGLE APPS SCRIPT DENTRO LE VIRGOLETTE QUI SOTTO
+  // 2. SALVATAGGIO INVISIBILE SU GOOGLE SHEETS
+  // Inserisci l'URL dell'applicazione web di Google tra le virgolette qui sotto
   const googleScriptUrl = "https://script.google.com/macros/s/AKfycbxeVs9PoLKntYxPyWHJ8vqd1DbG9PyrYkcfcMkSphl62Hc2iFnmIG1A8GW-Lbj6F9d8/exec"; 
   
   if(googleScriptUrl !== "https://script.google.com/macros/s/AKfycbxeVs9PoLKntYxPyWHJ8vqd1DbG9PyrYkcfcMkSphl62Hc2iFnmIG1A8GW-Lbj6F9d8/exec" && googleScriptUrl !== "") {
@@ -191,19 +229,16 @@ document.getElementById('sopralluogoForm').addEventListener('submit', function(e
     }).catch(err => console.log("Errore invio foglio:", err));
   }
 
-  // 2. APERTURA DI WHATSAPP REINDIRIZZANDO LA PAGINA CORRENTE
-  // Inserito il numero dell'assistenza presente sul tuo sito (3881742260)
-  const tuoNumeroWhatsApp = "388 1742260"; 
+  // 3. REINDIRIZZAMENTO SU WHATSAPP AZIENDALE
+  const tuoNumeroWhatsApp = "3881742260"; 
   
   const testoMessaggio = "Ciao Cristian! Ho inserito una richiesta di sopralluogo dal sito.\n\n*Dati Cliente:*\n*Nome:* " + nomeForm + "\n*Cellulare:* " + cellulareForm + "\n*Dettagli:* " + descrizioneForm;
   const urlWhatsApp = "https://wa.me" + tuoNumeroWhatsApp + "?text=" + encodeURIComponent(testoMessaggio);
 
-  // Reindirizza istantaneamente l'utente a WhatsApp
+  // Sposta l'utente su WhatsApp
   window.location.href = urlWhatsApp;
 });
 </script>
 
 </body>
 </html>
-
-
